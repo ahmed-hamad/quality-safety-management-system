@@ -1,0 +1,474 @@
+<!-- ===================================
+     QF01 - نموذج تسجيل بيانات المشروع (مُصحح)
+     الملف: pages/qf01-project-registration.html
+     =================================== -->
+
+<div class="form-container">
+    <!-- Form Header -->
+    <div class="form-header">
+        <span class="form-number">QF01</span>
+        <h1>📝 نموذج تسجيل بيانات المشروع</h1>
+        <p>تسجيل المعلومات الأساسية للمشروع والمرفقات المطلوبة</p>
+    </div>
+
+    <!-- Form Content -->
+    <form id="qf01Form" data-form-type="qf01">
+        <!-- Project Basic Information -->
+        <div class="form-section">
+            <h3>🏢 بيانات المشروع الأساسية</h3>
+            <p class="section-description">بيانات يتم تعبئتها بواسطة منسوبي الجهة التابع لها المشروع</p>
+            
+            <div class="form-group">
+                <div class="form-field">
+                    <label class="required">الجهة التابع لها المشروع</label>
+                    <input type="text" name="organization" class="form-input" required 
+                           placeholder="مثل: وزارة الإسكان، أمانة الرياض">
+                    <div class="form-field-description">اسم الجهة الحكومية أو الخاصة المسؤولة عن المشروع</div>
+                </div>
+                
+                <div class="form-field">
+                    <label class="required">رقم المشروع</label>
+                    <input type="text" name="projectNumber" class="form-input" required 
+                           placeholder="مثل: PR001, HSG-2024-001">
+                    <div class="form-field-description">رقم فريد لتمييز المشروع</div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-field">
+                    <label>مدة المشروع (بالأيام)</label>
+                    <input type="number" name="projectDuration" class="form-input" min="1" 
+                           placeholder="365">
+                    <div class="form-field-description">العدد المتوقع من الأيام لإنجاز المشروع</div>
+                </div>
+                
+                <div class="form-field">
+                    <label class="required">المقاول العام</label>
+                    <input type="text" name="mainContractor" class="form-input" required 
+                           placeholder="اسم شركة المقاولات">
+                    <div class="form-field-description">الشركة المسؤولة عن تنفيذ المشروع</div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-field">
+                    <label>تاريخ الانتهاء المتوقع</label>
+                    <input type="date" name="expectedEndDate" class="form-input">
+                    <div class="form-field-description">التاريخ المخطط لإنجاز المشروع</div>
+                </div>
+                
+                <div class="form-field">
+                    <label>قيمة المشروع (ريال سعودي)</label>
+                    <input type="number" name="projectValue" class="form-input" min="0" step="0.01" 
+                           placeholder="5000000.00">
+                    <div class="form-field-description">القيمة الإجمالية للمشروع</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Status -->
+        <div class="form-section">
+            <h3>📊 حالة المشروع</h3>
+            
+            <div class="form-group single-column">
+                <div class="form-field">
+                    <label class="required">هل يوجد مقاول باطن؟</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="hasSubcontractor" value="yes" id="sub_yes">
+                            <span>نعم</span>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="hasSubcontractor" value="no" id="sub_no">
+                            <span>لا</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group single-column">
+                <div class="form-field">
+                    <label class="required">حالة المشروع</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="projectStatus" value="new" id="status_new" required>
+                            <span>جديد</span>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="projectStatus" value="ongoing" id="status_ongoing">
+                            <span>جاري</span>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="projectStatus" value="stopped" id="status_stopped">
+                            <span>متوقف</span>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="projectStatus" value="completed" id="status_completed">
+                            <span>منتهي</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Information -->
+        <div class="form-section">
+            <h3>📝 معلومات إضافية</h3>
+            
+            <div class="form-group single-column">
+                <div class="form-field">
+                    <label>ملاحظات إضافية</label>
+                    <textarea name="additionalNotes" class="form-textarea" rows="4" 
+                              placeholder="أي ملاحظات أو تفاصيل إضافية حول المشروع..."></textarea>
+                    <div class="form-field-description">معلومات إضافية قد تكون مفيدة للمراجعين</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+            <button type="submit" class="btn btn-save">
+                <i class="icon">💾</i>
+                حفظ البيانات
+            </button>
+            <button type="button" class="btn btn-submit" id="submitQF01ForApprovalBtn">
+                <i class="icon">✅</i>
+                إرسال للموافقة
+            </button>
+            <button type="button" class="btn btn-print" id="printQF01FormBtn">
+                <i class="icon">🖨️</i>
+                طباعة النموذج
+            </button>
+            <button type="reset" class="btn btn-reset">
+                <i class="icon">🔄</i>
+                إعادة تعيين
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+/**
+ * ===================================
+ * JavaScript خاص بنموذج QF01
+ * ===================================
+ */
+
+// تهيئة النموذج عند التحميل
+function initQF01Page() {
+    console.log('🚀 تهيئة نموذج QF01');
+    
+    // الحصول على عناصر النموذج
+    const form = document.getElementById('qf01Form');
+    const submitBtn = document.getElementById('submitQF01ForApprovalBtn');
+    const printBtn = document.getElementById('printQF01FormBtn');
+    
+    // ربط الأحداث
+    if (form) {
+        setupQF01FormEvents(form);
+        if (window.setupAutoSave) {
+            window.setupAutoSave(form, 'projects');
+        }
+    }
+    
+    if (submitBtn) {
+        submitBtn.addEventListener('click', () => handleQF01Submission());
+    }
+    
+    if (printBtn) {
+        printBtn.addEventListener('click', () => printQF01Form());
+    }
+}
+
+/**
+ * إعداد أحداث النموذج
+ */
+function setupQF01FormEvents(form) {
+    // التحقق من صحة رقم المشروع
+    const projectNumberField = form.querySelector('[name="projectNumber"]');
+    if (projectNumberField) {
+        projectNumberField.addEventListener('blur', validateProjectNumber);
+    }
+    
+    // معالجة إرسال النموذج
+    form.addEventListener('submit', handleQF01Save);
+    
+    // التحقق من صحة التواريخ
+    const endDateField = form.querySelector('[name="expectedEndDate"]');
+    if (endDateField) {
+        endDateField.addEventListener('change', validateProjectDates);
+    }
+}
+
+/**
+ * التحقق من صحة رقم المشروع
+ */
+function validateProjectNumber(event) {
+    const projectNumber = event.target.value.trim();
+    
+    if (!projectNumber) return;
+    
+    // البحث عن مشاريع مشابهة
+    if (window.findRecords) {
+        const existingProjects = window.findRecords('projects', { projectNumber });
+        
+        if (existingProjects.success && existingProjects.data.length > 0) {
+            event.target.style.borderColor = 'var(--error-color)';
+            showValidationError(event.target, 'رقم المشروع موجود مسبقاً');
+            return false;
+        } else {
+            event.target.style.borderColor = 'var(--success-color)';
+            hideValidationError(event.target);
+            return true;
+        }
+    }
+}
+
+/**
+ * التحقق من صحة التواريخ
+ */
+function validateProjectDates() {
+    const endDate = document.querySelector('[name="expectedEndDate"]').value;
+    const today = new Date().toISOString().split('T')[0];
+    
+    if (endDate && endDate < today) {
+        showValidationError(
+            document.querySelector('[name="expectedEndDate"]'),
+            'تاريخ الانتهاء يجب أن يكون في المستقبل'
+        );
+        return false;
+    }
+    
+    return true;
+}
+
+/**
+ * حفظ بيانات النموذج
+ */
+async function handleQF01Save(event) {
+    event.preventDefault();
+    
+    if (window.QSApp) {
+        window.QSApp.showLoading('جاري حفظ بيانات المشروع...');
+    }
+    
+    try {
+        const formData = new FormData(event.target);
+        const projectData = Object.fromEntries(formData.entries());
+        
+        // التحقق من صحة البيانات
+        const isValid = validateQF01Data(projectData);
+        if (!isValid) {
+            return;
+        }
+        
+        // حفظ المشروع
+        const result = await window.ProjectManager.createProject(projectData);
+        
+        if (result.success) {
+            if (window.QSApp) {
+                window.QSApp.showAlert('تم حفظ بيانات المشروع بنجاح!', 'success');
+                window.QSApp.updateDashboard();
+            }
+            
+            // تفعيل زر الإرسال للموافقة
+            const submitBtn = document.getElementById('submitQF01ForApprovalBtn');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.setAttribute('data-project-id', result.data.id);
+            }
+            
+        } else {
+            throw new Error(result.error);
+        }
+        
+    } catch (error) {
+        console.error('خطأ في حفظ المشروع:', error);
+        if (window.QSApp) {
+            window.QSApp.showAlert('حدث خطأ في حفظ البيانات: ' + error.message, 'error');
+        }
+    } finally {
+        if (window.QSApp) {
+            window.QSApp.hideLoading();
+        }
+    }
+}
+
+/**
+ * التحقق من صحة بيانات QF01
+ */
+function validateQF01Data(data) {
+    // التحقق من الحقول المطلوبة
+    const requiredFields = ['organization', 'projectNumber', 'mainContractor', 'projectStatus'];
+    
+    for (const field of requiredFields) {
+        if (!data[field] || data[field].trim() === '') {
+            if (window.QSApp) {
+                window.QSApp.showAlert(`الحقل ${field} مطلوب`, 'error');
+            }
+            return false;
+        }
+    }
+    
+    return true;
+}
+
+/**
+ * إرسال النموذج للموافقة
+ */
+async function handleQF01Submission() {
+    const projectId = document.getElementById('submitQF01ForApprovalBtn').getAttribute('data-project-id');
+    
+    if (!projectId) {
+        if (window.QSApp) {
+            window.QSApp.showAlert('يجب حفظ البيانات أولاً قبل الإرسال للموافقة', 'warning');
+        }
+        return;
+    }
+    
+    const confirmed = confirm('هل تريد إرسال هذا النموذج للموافقة؟\nلن تتمكن من تعديله بعد الإرسال.');
+    
+    if (confirmed) {
+        const submissionNotes = prompt('ملاحظات الإرسال (اختياري):') || '';
+        
+        const result = await window.submitForApproval('projects', projectId, submissionNotes);
+        
+        if (result.success) {
+            if (window.QSApp) {
+                window.QSApp.showAlert('تم إرسال النموذج للموافقة بنجاح!', 'success');
+                window.QSApp.updateDashboard();
+            }
+        } else {
+            if (window.QSApp) {
+                window.QSApp.showAlert('حدث خطأ في إرسال النموذج: ' + result.error, 'error');
+            }
+        }
+    }
+}
+
+/**
+ * طباعة النموذج
+ */
+function printQF01Form() {
+    const form = document.getElementById('qf01Form');
+    if (!form) return;
+    
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+    
+    let printHTML = `
+        <div style="text-align: center; margin-bottom: 2cm;">
+            <h2>نموذج تسجيل بيانات المشروع (QF01)</h2>
+            <p>نظام إدارة الجودة والسلامة</p>
+        </div>
+        
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 1cm;">
+            <tr>
+                <td style="padding: 8px; border: 1px solid #000;"><strong>الجهة التابع لها:</strong></td>
+                <td style="padding: 8px; border: 1px solid #000;">${data.organization || '___________________'}</td>
+                <td style="padding: 8px; border: 1px solid #000;"><strong>رقم المشروع:</strong></td>
+                <td style="padding: 8px; border: 1px solid #000;">${data.projectNumber || '___________________'}</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #000;"><strong>مدة المشروع:</strong></td>
+                <td style="padding: 8px; border: 1px solid #000;">${data.projectDuration ? data.projectDuration + ' يوم' : '___________________'}</td>
+                <td style="padding: 8px; border: 1px solid #000;"><strong>المقاول العام:</strong></td>
+                <td style="padding: 8px; border: 1px solid #000;">${data.mainContractor || '___________________'}</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #000;"><strong>مقاول باطن:</strong></td>
+                <td style="padding: 8px; border: 1px solid #000;">
+                    ${data.hasSubcontractor === 'yes' ? '☑ نعم  ☐ لا' : '☐ نعم  ☑ لا'}
+                </td>
+                <td style="padding: 8px; border: 1px solid #000;"><strong>تاريخ الانتهاء:</strong></td>
+                <td style="padding: 8px; border: 1px solid #000;">${data.expectedEndDate ? new Date(data.expectedEndDate).toLocaleDateString('ar-SA') : '___________________'}</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #000;"><strong>حالة المشروع:</strong></td>
+                <td colspan="3" style="padding: 8px; border: 1px solid #000;">
+                    ${data.projectStatus === 'new' ? '☑' : '☐'} جديد &nbsp;&nbsp;
+                    ${data.projectStatus === 'ongoing' ? '☑' : '☐'} جاري &nbsp;&nbsp;
+                    ${data.projectStatus === 'stopped' ? '☑' : '☐'} متوقف &nbsp;&nbsp;
+                    ${data.projectStatus === 'completed' ? '☑' : '☐'} منتهي
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #000;"><strong>قيمة المشروع:</strong></td>
+                <td colspan="3" style="padding: 8px; border: 1px solid #000;">${data.projectValue ? Number(data.projectValue).toLocaleString('ar-SA') + ' ريال' : '_________________________ ريال'}</td>
+            </tr>
+        </table>
+
+        ${data.additionalNotes ? `
+        <h3>ملاحظات إضافية:</h3>
+        <div style="border: 1px solid #000; padding: 1cm; min-height: 3cm;">
+            ${data.additionalNotes}
+        </div>
+        ` : `
+        <h3>ملاحظات إضافية:</h3>
+        <div style="border: 1px solid #000; padding: 1cm; min-height: 3cm;">
+            &nbsp;
+        </div>
+        `}
+
+        <div style="margin-top: 2cm;">
+            <p><strong>تاريخ التسجيل:</strong> ${new Date().toLocaleDateString('ar-SA')}</p>
+        </div>
+    `;
+    
+    const printWindow = window.open('', '_blank');
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html dir="rtl">
+        <head>
+            <meta charset="UTF-8">
+            <title>نموذج QF01</title>
+            <style>
+                body { font-family: Arial, sans-serif; margin: 2cm; }
+                table { width: 100%; border-collapse: collapse; }
+                td, th { padding: 8px; border: 1px solid #000; text-align: right; }
+                h2, h3 { color: #333; }
+            </style>
+        </head>
+        <body>
+            ${printHTML}
+        </body>
+        </html>
+    `);
+    printWindow.document.close();
+    printWindow.print();
+}
+
+/**
+ * إظهار رسالة خطأ في التحقق
+ */
+function showValidationError(element, message) {
+    const existingError = element.parentNode.querySelector('.validation-error');
+    if (existingError) {
+        existingError.remove();
+    }
+    
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'validation-error';
+    errorDiv.style.color = 'var(--error-color)';
+    errorDiv.style.fontSize = '0.75rem';
+    errorDiv.style.marginTop = '0.25rem';
+    errorDiv.textContent = message;
+    
+    element.style.borderColor = 'var(--error-color)';
+    element.parentNode.appendChild(errorDiv);
+    element.focus();
+}
+
+/**
+ * إخفاء رسالة خطأ التحقق
+ */
+function hideValidationError(element) {
+    const existingError = element.parentNode.querySelector('.validation-error');
+    if (existingError) {
+        existingError.remove();
+    }
+    element.style.borderColor = 'var(--success-color)';
+}
+
+console.log('✅ تم تحميل نموذج QF01 بنجاح');
+</script>

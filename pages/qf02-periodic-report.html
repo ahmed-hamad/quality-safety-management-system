@@ -1,0 +1,458 @@
+<!-- ===================================
+     QF02 - نموذج التقرير الدوري للجودة والسلامة
+     الملف: pages/qf02-periodic-report.html
+     =================================== -->
+
+<div class="form-container">
+    <!-- Form Header -->
+    <div class="form-header">
+        <span class="form-number">QF02</span>
+        <h1>📋 نموذج التقرير الدوري للجودة والسلامة</h1>
+        <p>تقرير دوري شامل حول تقدم المشروع وحالة الجودة والسلامة</p>
+    </div>
+
+    <!-- Form Content -->
+    <form id="qf02Form" data-form-type="qf02">
+        <!-- Project Information -->
+        <div class="form-section">
+            <h3>🏢 بيانات المشروع</h3>
+            <p class="section-description">بيانات يتم تسجيلها بواسطة جهة الإشراف / الاستشاري</p>
+            
+            <div class="form-group">
+                <div class="form-field">
+                    <label class="required">رقم المشروع</label>
+                    <select name="projectNumber" class="form-select" required id="qf02ProjectSelect">
+                        <option value="">اختر المشروع</option>
+                    </select>
+                    <div class="form-field-description">اختر المشروع من القائمة المسجلة</div>
+                </div>
+                
+                <div class="form-field">
+                    <label class="required">جهة الإشراف</label>
+                    <input type="text" name="supervisionEntity" class="form-input" required 
+                           placeholder="مثل: مكتب الإشراف الهندسي">
+                    <div class="form-field-description">الجهة المسؤولة عن الإشراف على المشروع</div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-field">
+                    <label class="required">تاريخ التقرير</label>
+                    <input type="date" name="reportDate" class="form-input" required>
+                    <div class="form-field-description">تاريخ إعداد التقرير</div>
+                </div>
+                
+                <div class="form-field">
+                    <label class="required">حالة المشروع</label>
+                    <select name="projectStatus" class="form-select" required>
+                        <option value="">اختر الحالة</option>
+                        <option value="ongoing">جاري</option>
+                        <option value="completed">مكتمل</option>
+                        <option value="stopped">متوقف</option>
+                        <option value="closed">مغلق</option>
+                    </select>
+                    <div class="form-field-description">الحالة الحالية للمشروع</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Period -->
+        <div class="form-section">
+            <h3>📅 فترة التقرير</h3>
+            
+            <div class="form-group">
+                <div class="form-field">
+                    <label class="required">تاريخ بداية فترة التقرير</label>
+                    <input type="date" name="reportStartDate" class="form-input" required>
+                    <div class="form-field-description">بداية الفترة المشمولة في التقرير</div>
+                </div>
+                
+                <div class="form-field">
+                    <label class="required">تاريخ نهاية فترة التقرير</label>
+                    <input type="date" name="reportEndDate" class="form-input" required>
+                    <div class="form-field-description">نهاية الفترة المشمولة في التقرير</div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-field">
+                    <label>مدة التقرير (بالأيام)</label>
+                    <input type="number" name="reportDurationDays" class="form-input" readonly>
+                    <div class="form-field-description">سيتم حسابها تلقائياً بناءً على التواريخ المدخلة</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Work Progress -->
+        <div class="form-section">
+            <h3>📊 تقدم الأعمال</h3>
+            
+            <div class="form-group">
+                <div class="form-field">
+                    <label>قيمة الأعمال المخططة (ريال سعودي)</label>
+                    <input type="number" name="plannedWorkValue" class="form-input" min="0" step="0.01" 
+                           placeholder="0.00">
+                    <div class="form-field-description">القيمة المخططة للأعمال خلال فترة التقرير</div>
+                </div>
+                
+                <div class="form-field">
+                    <label>قيمة الأعمال المنجزة (ريال سعودي)</label>
+                    <input type="number" name="completedWorkValue" class="form-input" min="0" step="0.01" 
+                           placeholder="0.00">
+                    <div class="form-field-description">القيمة الفعلية للأعمال المنجزة</div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-field">
+                    <label>نسبة الإنجاز (%)</label>
+                    <input type="number" name="completionPercentage" class="form-input" min="0" max="100" 
+                           step="0.1" readonly>
+                    <div class="form-field-description">سيتم حسابها تلقائياً</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="form-section">
+            <h3>📝 الملاحظات والتوصيات</h3>
+            
+            <div class="form-group single-column">
+                <div class="form-field">
+                    <label>ملاحظات الفترة</label>
+                    <textarea name="periodNotes" class="form-textarea" rows="4" 
+                              placeholder="ملاحظات حول أداء المشروع خلال فترة التقرير..."></textarea>
+                    <div class="form-field-description">أي ملاحظات مهمة حول سير العمل خلال الفترة</div>
+                </div>
+            </div>
+            
+            <div class="form-group single-column">
+                <div class="form-field">
+                    <label>التوصيات</label>
+                    <textarea name="recommendations" class="form-textarea" rows="4" 
+                              placeholder="التوصيات والإجراءات المقترحة..."></textarea>
+                    <div class="form-field-description">توصيات لتحسين الأداء أو معالجة المشاكل</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+            <button type="submit" class="btn btn-save">
+                <i class="icon">💾</i>
+                حفظ التقرير
+            </button>
+            <button type="button" class="btn btn-submit" id="submitQF02ForApprovalBtn">
+                <i class="icon">✅</i>
+                إرسال للموافقة
+            </button>
+            <button type="button" class="btn btn-print" id="printQF02FormBtn">
+                <i class="icon">🖨️</i>
+                طباعة التقرير
+            </button>
+            <button type="reset" class="btn btn-reset">
+                <i class="icon">🔄</i>
+                إعادة تعيين
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+/**
+ * ===================================
+ * JavaScript خاص بنموذج QF02
+ * ===================================
+ */
+
+// تهيئة النموذج عند التحميل
+function initQF02Page() {
+    console.log('🚀 تهيئة نموذج QF02');
+    
+    // الحصول على عناصر النموذج
+    const form = document.getElementById('qf02Form');
+    const submitBtn = document.getElementById('submitQF02ForApprovalBtn');
+    const printBtn = document.getElementById('printQF02FormBtn');
+    const projectSelect = document.getElementById('qf02ProjectSelect');
+    
+    // ملء قائمة المشاريع
+    if (projectSelect && window.populateProjectSelect) {
+        window.populateProjectSelect(projectSelect);
+    }
+    
+    // ربط الأحداث
+    if (form) {
+        setupQF02FormEvents(form);
+        if (window.setupAutoSave) {
+            window.setupAutoSave(form, 'reports');
+        }
+    }
+    
+    if (submitBtn) {
+        submitBtn.addEventListener('click', () => handleQF02Submission());
+    }
+    
+    if (printBtn) {
+        printBtn.addEventListener('click', () => printQF02Form());
+    }
+}
+
+/**
+ * إعداد أحداث النموذج
+ */
+function setupQF02FormEvents(form) {
+    // حساب مدة التقرير عند تغيير التواريخ
+    const startDateField = form.querySelector('[name="reportStartDate"]');
+    const endDateField = form.querySelector('[name="reportEndDate"]');
+    const durationField = form.querySelector('[name="reportDurationDays"]');
+    
+    if (startDateField && endDateField && durationField) {
+        [startDateField, endDateField].forEach(field => {
+            field.addEventListener('change', () => {
+                calculateReportDuration(startDateField, endDateField, durationField);
+            });
+        });
+    }
+    
+    // حساب نسبة الإنجاز
+    const plannedField = form.querySelector('[name="plannedWorkValue"]');
+    const completedField = form.querySelector('[name="completedWorkValue"]');
+    const percentageField = form.querySelector('[name="completionPercentage"]');
+    
+    if (plannedField && completedField && percentageField) {
+        [plannedField, completedField].forEach(field => {
+            field.addEventListener('input', () => {
+                calculateCompletionPercentage(plannedField, completedField, percentageField);
+            });
+        });
+    }
+    
+    // تحديث بيانات المشروع عند الاختيار
+    const projectSelect = form.querySelector('[name="projectNumber"]');
+    if (projectSelect) {
+        projectSelect.addEventListener('change', (e) => {
+            if (e.target.value && window.updateProjectData) {
+                window.updateProjectData(e.target.value, form);
+            }
+        });
+    }
+    
+    // معالجة إرسال النموذج
+    form.addEventListener('submit', handleQF02Save);
+}
+
+/**
+ * حساب مدة التقرير
+ */
+function calculateReportDuration(startField, endField, durationField) {
+    const startDate = new Date(startField.value);
+    const endDate = new Date(endField.value);
+    
+    if (startField.value && endField.value && endDate >= startDate) {
+        const timeDiff = endDate.getTime() - startDate.getTime();
+        const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+        durationField.value = daysDiff;
+    } else {
+        durationField.value = '';
+    }
+}
+
+/**
+ * حساب نسبة الإنجاز
+ */
+function calculateCompletionPercentage(plannedField, completedField, percentageField) {
+    const plannedValue = parseFloat(plannedField.value) || 0;
+    const completedValue = parseFloat(completedField.value) || 0;
+    
+    if (plannedValue > 0) {
+        const percentage = (completedValue / plannedValue) * 100;
+        percentageField.value = Math.round(percentage * 100) / 100;
+    } else {
+        percentageField.value = '';
+    }
+}
+
+/**
+ * حفظ بيانات النموذج
+ */
+async function handleQF02Save(event) {
+    event.preventDefault();
+    
+    if (window.QSApp) {
+        window.QSApp.showLoading('جاري حفظ التقرير الدوري...');
+    }
+    
+    try {
+        const formData = new FormData(event.target);
+        const reportData = Object.fromEntries(formData.entries());
+        
+        // التحقق من صحة البيانات
+        const isValid = validateQF02Data(reportData);
+        if (!isValid) {
+            return;
+        }
+        
+        // حفظ التقرير
+        const result = await window.ReportManager.createReport(reportData);
+        
+        if (result.success) {
+            if (window.QSApp) {
+                window.QSApp.showAlert('تم حفظ التقرير الدوري بنجاح!', 'success');
+                window.QSApp.updateDashboard();
+            }
+            
+            // تفعيل زر الإرسال للموافقة
+            const submitBtn = document.getElementById('submitQF02ForApprovalBtn');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.setAttribute('data-report-id', result.data.id);
+            }
+            
+        } else {
+            throw new Error(result.error);
+        }
+        
+    } catch (error) {
+        console.error('خطأ في حفظ التقرير:', error);
+        if (window.QSApp) {
+            window.QSApp.showAlert('حدث خطأ في حفظ البيانات: ' + error.message, 'error');
+        }
+    } finally {
+        if (window.QSApp) {
+            window.QSApp.hideLoading();
+        }
+    }
+}
+
+/**
+ * التحقق من صحة بيانات QF02
+ */
+function validateQF02Data(data) {
+    // التحقق من الحقول المطلوبة
+    const requiredFields = ['projectNumber', 'supervisionEntity', 'reportDate', 'projectStatus', 'reportStartDate', 'reportEndDate'];
+    
+    for (const field of requiredFields) {
+        if (!data[field] || data[field].trim() === '') {
+            if (window.QSApp) {
+                window.QSApp.showAlert(`الحقل ${field} مطلوب`, 'error');
+            }
+            return false;
+        }
+    }
+    
+    return true;
+}
+
+/**
+ * إرسال النموذج للموافقة
+ */
+async function handleQF02Submission() {
+    const reportId = document.getElementById('submitQF02ForApprovalBtn').getAttribute('data-report-id');
+    
+    if (!reportId) {
+        if (window.QSApp) {
+            window.QSApp.showAlert('يجب حفظ البيانات أولاً قبل الإرسال للموافقة', 'warning');
+        }
+        return;
+    }
+    
+    const confirmed = confirm('هل تريد إرسال هذا التقرير للموافقة؟\nلن تتمكن من تعديله بعد الإرسال.');
+    
+    if (confirmed) {
+        const submissionNotes = prompt('ملاحظات الإرسال (اختياري):') || '';
+        
+        const result = await window.submitForApproval('reports', reportId, submissionNotes);
+        
+        if (result.success) {
+            if (window.QSApp) {
+                window.QSApp.showAlert('تم إرسال التقرير للموافقة بنجاح!', 'success');
+                window.QSApp.updateDashboard();
+            }
+        } else {
+            if (window.QSApp) {
+                window.QSApp.showAlert('حدث خطأ في إرسال التقرير: ' + result.error, 'error');
+            }
+        }
+    }
+}
+
+/**
+ * طباعة النموذج
+ */
+function printQF02Form() {
+    const form = document.getElementById('qf02Form');
+    if (!form) return;
+    
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+    
+    let printHTML = `
+        <div style="text-align: center; margin-bottom: 2cm;">
+            <h2>نموذج التقرير الدوري للجودة والسلامة (QF02)</h2>
+            <p>نظام إدارة الجودة والسلامة</p>
+        </div>
+        
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 1cm;">
+            <tr>
+                <td style="padding: 8px; border: 1px solid #000;"><strong>رقم المشروع:</strong></td>
+                <td style="padding: 8px; border: 1px solid #000;">${data.projectNumber || '___________________'}</td>
+                <td style="padding: 8px; border: 1px solid #000;"><strong>جهة الإشراف:</strong></td>
+                <td style="padding: 8px; border: 1px solid #000;">${data.supervisionEntity || '___________________'}</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #000;"><strong>تاريخ التقرير:</strong></td>
+                <td style="padding: 8px; border: 1px solid #000;">${data.reportDate ? new Date(data.reportDate).toLocaleDateString('ar-SA') : '___________________'}</td>
+                <td style="padding: 8px; border: 1px solid #000;"><strong>حالة المشروع:</strong></td>
+                <td style="padding: 8px; border: 1px solid #000;">${data.projectStatus || '___________________'}</td>
+            </tr>
+        </table>
+
+        <h3>فترة التقرير:</h3>
+        <p>من ${data.reportStartDate ? new Date(data.reportStartDate).toLocaleDateString('ar-SA') : '___'} 
+           إلى ${data.reportEndDate ? new Date(data.reportEndDate).toLocaleDateString('ar-SA') : '___'}
+           (${data.reportDurationDays || '___'} يوم)</p>
+
+        ${data.periodNotes ? `
+        <h3>ملاحظات الفترة:</h3>
+        <div style="border: 1px solid #000; padding: 1cm; min-height: 2cm;">
+            ${data.periodNotes}
+        </div>
+        ` : ''}
+
+        ${data.recommendations ? `
+        <h3>التوصيات:</h3>
+        <div style="border: 1px solid #000; padding: 1cm; min-height: 2cm;">
+            ${data.recommendations}
+        </div>
+        ` : ''}
+
+        <div style="margin-top: 2cm;">
+            <p><strong>تاريخ إعداد التقرير:</strong> ${new Date().toLocaleDateString('ar-SA')}</p>
+        </div>
+    `;
+    
+    const printWindow = window.open('', '_blank');
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html dir="rtl">
+        <head>
+            <meta charset="UTF-8">
+            <title>تقرير QF02</title>
+            <style>
+                body { font-family: Arial, sans-serif; margin: 2cm; }
+                table { width: 100%; border-collapse: collapse; }
+                td, th { padding: 8px; border: 1px solid #000; text-align: right; }
+                h2, h3 { color: #333; }
+            </style>
+        </head>
+        <body>
+            ${printHTML}
+        </body>
+        </html>
+    `);
+    printWindow.document.close();
+    printWindow.print();
+}
+
+console.log('✅ تم تحميل نموذج QF02 بنجاح');
+</script>

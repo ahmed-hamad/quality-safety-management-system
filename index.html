@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة الجودة والسلامة</title>
+    
+    <!-- خط Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- ملفات CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="assets/images/logo-placeholder.png" alt="شعار المؤسسة" class="logo" id="organizationLogo">
+                <div class="org-info">
+                    <h1 id="organizationName">نظام إدارة الجودة والسلامة</h1>
+                    <p>Quality & Safety Management System</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="openSettings()">
+                    <i class="icon">⚙️</i>
+                    الإعدادات
+                </button>
+                <button class="btn btn-primary" onclick="exportData()">
+                    <i class="icon">📊</i>
+                    تصدير البيانات
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-content">
+            <button class="nav-item active" onclick="showDashboard()">
+                <i class="icon">📊</i>
+                <span>لوحة التحكم</span>
+            </button>
+            <button class="nav-item" onclick="openForm('qf01')">
+                <i class="icon">📝</i>
+                <span>QF01 - تسجيل المشروع</span>
+            </button>
+            <button class="nav-item" onclick="openForm('qf02')">
+                <i class="icon">📋</i>
+                <span>QF02 - التقرير الدوري</span>
+            </button>
+            <button class="nav-item" onclick="openForm('qf03')">
+                <i class="icon">👁️</i>
+                <span>QF03 - ملاحظات التفتيش</span>
+            </button>
+            <button class="nav-item" onclick="openForm('qf04')">
+                <i class="icon">📈</i>
+                <span>QF04 - تقييم الجودة</span>
+            </button>
+            <button class="nav-item" onclick="openForm('qf05')">
+                <i class="icon">🔄</i>
+                <span>QF05 - استئناف العمل</span>
+            </button>
+            <button class="nav-item" onclick="openForm('qf06')">
+                <i class="icon">🔬</i>
+                <span>QF06 - التحليل الفني</span>
+            </button>
+            <button class="nav-item" onclick="openPage('reports')">
+                <i class="icon">📊</i>
+                <span>التقارير</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="section-header">
+                <h2>📊 لوحة التحكم الرئيسية</h2>
+                <p>نظرة شاملة على حالة المشاريع والأنشطة</p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🏗️</div>
+                    <div class="stat-content">
+                        <h3 id="totalProjects">0</h3>
+                        <p>إجمالي المشاريع</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-content">
+                        <h3 id="activeProjects">0</h3>
+                        <p>مشاريع نشطة</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-content">
+                        <h3 id="pendingApprovals">0</h3>
+                        <p>في انتظار الموافقة</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👁️</div>
+                    <div class="stat-content">
+                        <h3 id="totalObservations">0</h3>
+                        <p>إجمالي الملاحظات</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3>الإجراءات السريعة</h3>
+                <div class="actions-grid">
+                    <button class="action-card" onclick="openForm('qf01')">
+                        <div class="action-icon">📝</div>
+                        <h4>مشروع جديد</h4>
+                        <p>تسجيل مشروع جديد</p>
+                    </button>
+                    <button class="action-card" onclick="openForm('qf03')">
+                        <div class="action-icon">👁️</div>
+                        <h4>ملاحظة تفتيش</h4>
+                        <p>تسجيل ملاحظة جديدة</p>
+                    </button>
+                    <button class="action-card" onclick="openForm('qf02')">
+                        <div class="action-icon">📋</div>
+                        <h4>تقرير دوري</h4>
+                        <p>إنشاء تقرير دوري</p>
+                    </button>
+                    <button class="action-card" onclick="openPage('reports')">
+                        <div class="action-icon">📊</div>
+                        <h4>عرض التقارير</h4>
+                        <p>مراجعة التقارير</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="recent-activities">
+                <h3>آخر الأنشطة</h3>
+                <div class="activities-list" id="activitiesList">
+                    <div class="activity-item">
+                        <div class="activity-icon">📝</div>
+                        <div class="activity-content">
+                            <h4>تم إنشاء مشروع جديد</h4>
+                            <p>المشروع رقم PR001 - وزارة الإسكان</p>
+                            <span class="activity-time">منذ يومين</span>
+                        </div>
+                        <div class="activity-status status-approved">معتمد</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">👁️</div>
+                        <div class="activity-content">
+                            <h4>تم تسجيل ملاحظات تفتيش</h4>
+                            <p>زيارة رقم V001 للمشروع PR001</p>
+                            <span class="activity-time">منذ 3 أيام</span>
+                        </div>
+                        <div class="activity-status status-pending">في الانتظار</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">📋</div>
+                        <div class="activity-content">
+                            <h4>تم إنشاء تقرير دوري</h4>
+                            <p>تقرير الربع الأول لمشروع PR002</p>
+                            <span class="activity-time">منذ أسبوع</span>
+                        </div>
+                        <div class="activity-status status-approved">معتمد</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Container (سيتم تحميل النماذج هنا) -->
+        <section id="formContainer" class="content-section">
+            <!-- سيتم تحميل محتوى النماذج هنا ديناميكياً -->
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p>&copy; 2024 نظام إدارة الجودة والسلامة. جميع الحقوق محفوظة.</p>
+            <p>نسخة 1.0.0</p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>جاري التحميل...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/app-fix.js"></script>
+    <script src="js/navigation-fix.js"></script>
+</body>
+
+</html>
